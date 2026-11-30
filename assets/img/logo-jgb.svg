@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2416 652" width="604" height="163">
+<title>JGB Auto Peças</title>
+<defs><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#14c81c"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset="1" stop-color="#e3161b"/></linearGradient></defs>
+<g transform="translate(50.4 -60) matrix(1 0 -0.5233 1 0 0)">
+<path fill="#0b0b0c" d="M240 66 L2390 66 L2462 704 L330 704 L240 520Z"/>
+<path fill="none" stroke="url(#edge)" stroke-width="7" stroke-linejoin="round" d="M256 82 L2374 82 L2446 688 L342 688 L256 512Z"/>
+<path fill="#f7f7f7" d="M285 105 L2362 105 L2402 520 L285 520Z"/>
+<path fill="#14c81c" d="M285 105 L450 105 L450 520 L285 520Z"/>
+<path fill="#e3161b" d="M615 105 L790 105 L790 520 L615 520Z"/>
+<path fill="#0b0b0c" d="M790 105 L1050 105 L1060 265 L1092 265 L1094 410 L900 410 L900 265 L790 265Z"/>
+<path fill="none" stroke="#0b0b0c" stroke-width="34" stroke-linejoin="miter" d="M1146 97 L1238 188 L1266 528"/>
+<path fill="none" stroke="#0b0b0c" stroke-width="34" stroke-linejoin="miter" d="M1716 97 L1806 188 L1858 528"/>
+<path fill="#0b0b0c" d="M1450 205 L1822 205 L1826 268 L1552 268 L1552 345 L1652 345 L1652 410 L1450 410Z"/>
+<path fill="#0b0b0c" d="M2005 205 L2162 205 L2122 266 L2015 266Z"/>
+<path fill="#0b0b0c" d="M2030 364 L2206 364 L2220 414 L2040 414Z"/>
+<path fill="#0b0b0c" d="M2298 305 L2383 262 L2386 333Z"/>
+<path fill="#f7f7f7" d="M345 545 L485 545 L485 660 L345 660Z"/>
+<path fill="#0b0b0c" d="M375 575 L455 575 L455 588 L375 588Z"/>
+<path fill="#0b0b0c" d="M375 617 L455 617 L455 661 L375 661Z"/>
+<path fill="#0b0b0c" d="M344 544 L371 544 L344 571Z"/>
+<path fill="#f7f7f7" d="M509 545 L649 545 L649 660 L509 660Z"/>
+<path fill="#0b0b0c" d="M539 544 L619 544 L619 630 L539 630Z"/>
+<path fill="#f7f7f7" d="M673 545 L813 545 L813 660 L673 660Z"/>
+<path fill="#0b0b0c" d="M672 575 L726.0 575 L726.0 661 L672 661Z"/>
+<path fill="#0b0b0c" d="M760.0 575 L814 575 L814 661 L760.0 661Z"/>
+<path fill="#f7f7f7" d="M837 545 L977 545 L977 660 L837 660Z"/>
+<path fill="#0b0b0c" d="M867 575 L947 575 L947 630 L867 630Z"/>
+<path fill="#f7f7f7" d="M1051 545 L1191 545 L1191 660 L1051 660Z"/>
+<path fill="#0b0b0c" d="M1081 575 L1161 575 L1161 588 L1081 588Z"/>
+<path fill="#0b0b0c" d="M1081 617 L1192 617 L1192 661 L1081 661Z"/>
+<path fill="#f7f7f7" d="M1215 545 L1355 545 L1355 660 L1215 660Z"/>
+<path fill="#0b0b0c" d="M1245 575 L1356 575 L1356 588 L1245 588Z"/>
+<path fill="#0b0b0c" d="M1245 617 L1356 617 L1356 630 L1245 630Z"/>
+<path fill="#f7f7f7" d="M1379 545 L1519 545 L1519 660 L1379 660Z"/>
+<path fill="#0b0b0c" d="M1409 575 L1520 575 L1520 630 L1409 630Z"/>
+<path fill="#f7f7f7" d="M1435.0 660 L1463.0 660 L1463.0 672 L1477.0 672 L1477.0 686 L1435.0 686Z"/>
+<path fill="#f7f7f7" d="M1543 545 L1683 545 L1683 660 L1543 660Z"/>
+<path fill="#0b0b0c" d="M1573 575 L1653 575 L1653 588 L1573 588Z"/>
+<path fill="#0b0b0c" d="M1573 617 L1653 617 L1653 661 L1573 661Z"/>
+<path fill="#0b0b0c" d="M1542 544 L1569 544 L1542 571Z"/>
+<path fill="#f7f7f7" d="M1707 545 L1847 545 L1847 660 L1707 660Z"/>
+<path fill="#0b0b0c" d="M1737 575 L1848 575 L1848 588 L1737 588Z"/>
+<path fill="#0b0b0c" d="M1706 617 L1817 617 L1817 630 L1706 630Z"/>
+<path fill="#b80d12" d="M1880 535 L2404 535 L2420 668 L1880 668Z"/>
+<g stroke="#0b0b0c" stroke-width="9" stroke-linejoin="round"><path fill="#e3161b" d="M1990 568 L2272 584 L2272 616 L1990 632Z"/><circle cx="1962" cy="601" r="52" fill="#e3161b"/><circle cx="2296" cy="601" r="36" fill="#e3161b"/></g>
+<ellipse cx="1962" cy="601" rx="25" ry="28" fill="#0b0b0c"/><circle cx="2296" cy="601" r="16" fill="#0b0b0c"/>
+</g></svg>
