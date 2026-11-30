@@ -400,6 +400,11 @@ function frame() {
   }
 
   renderer.render(scene, camera);
-  if (!root.classList.contains('gl-ok')) { root.classList.add('gl-ok'); root.classList.remove('no-gl'); }
+  if (!root.classList.contains('gl-ok')) {
+    root.classList.add('gl-ok'); root.classList.remove('no-gl');
+    window.__jgbReady = true; window.dispatchEvent(new Event('jgb:ready'));   // libera a cortina da abertura
+  }
 }
+// compila os shaders agora (por trás da logo), para o primeiro quadro não engasgar quando a cortina subir
+try { renderer.compile(scene, camera); } catch (e) {}
 requestAnimationFrame(frame);

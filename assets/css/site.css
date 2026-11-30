@@ -44,12 +44,30 @@ h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .lbl b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 
 /* ============ ABERTURA ============ */
-.preloader{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+/* abertura: só transform/opacity em CSS → roda fora da thread principal e não trava enquanto o 3D monta */
+.preloader{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transform:translate3d(0,0,0);will-change:transform;transition:transform 1s cubic-bezier(.87,0,.13,1) .08s}
 .preloader::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 50% 45%,rgba(229,38,27,.16),transparent 70%)}
-.pl-inner{position:relative;display:grid;justify-items:center;gap:30px}
-.pl-logo{width:min(72vw,360px);height:auto;aspect-ratio:579/181;filter:drop-shadow(0 12px 40px rgba(229,38,27,.35))}
-.pl-bar{width:168px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+html:not(.js) .preloader,.preloader.pl-hidden{display:none}
+.pl-inner{position:relative;display:grid;justify-items:center;gap:30px;transition:opacity .4s ease,transform .45s cubic-bezier(.5,0,.75,0)}
+.pl-mark{position:relative;width:min(72vw,360px);aspect-ratio:579/181;opacity:0}
+.pl-mark::before{content:"";position:absolute;inset:-30% -15%;background:radial-gradient(closest-side,rgba(229,38,27,.38),transparent);opacity:0;z-index:-1}
+.pl-logo{display:block;width:100%;height:auto}
+.pl-shine{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(../img/logo-jgb.png) center/100% 100% no-repeat;mask:url(../img/logo-jgb.png) center/100% 100% no-repeat}
+.pl-shine::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,transparent 10%,rgba(255,255,255,.95) 50%,transparent 90%);transform:translate3d(-120%,0,0)}
+.pl-bar{width:168px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;opacity:0}
 .pl-bar i{display:block;height:100%;background:linear-gradient(90deg,#fff,var(--accent));transform-origin:left;transform:scaleX(0)}
+.pl-play .pl-mark{animation:plIn 1s cubic-bezier(.16,1,.3,1) .05s both}
+.pl-play .pl-mark::before{animation:plGlow 1.6s ease-out .2s both}
+.pl-play .pl-shine::after{animation:plShine 1.15s cubic-bezier(.45,0,.2,1) .55s both}
+.pl-play .pl-bar{animation:plFade .5s ease .3s both}
+.pl-play .pl-bar i{animation:plBar 1.3s cubic-bezier(.65,0,.35,1) .35s both}
+.preloader.pl-out{transform:translate3d(0,-100%,0)}
+.pl-out .pl-inner{opacity:0;transform:translate3d(0,-14px,0)}
+@keyframes plIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.94)}to{opacity:1;transform:none}}
+@keyframes plGlow{0%{opacity:0;transform:scale(.8)}50%{opacity:1}100%{opacity:.55;transform:none}}
+@keyframes plShine{to{transform:translate3d(360%,0,0)}}
+@keyframes plFade{to{opacity:1}}
+@keyframes plBar{to{transform:scaleX(1)}}
 
 /* ============ BOTÕES ============ */
 .btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border:0;border-radius:14px;

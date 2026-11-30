@@ -376,24 +376,41 @@
   } });
 
   /* abertura (ao abrir e ao clicar no logo / Início) */
-  var tl;
-  var intro = function () {
-    var pl = $('preloader');
+  // A logo e a barra animam só em CSS (classe pl-play, já no HTML), então seguem lisas
+  // mesmo enquanto o 3D é montado. A cortina sobe quando a barra termina E o 3D está pronto.
+  var pl = $('preloader'), plBar = pl.querySelector('.pl-bar i'), tl, run = 0;
+  var gl3dReady = function () { return window.__jgbReady || root.classList.contains('no-gl'); };
+  var whenBarDone = function (cb) {
+    var a = plBar.getAnimations ? plBar.getAnimations() : [];
+    if (!a.length) { setTimeout(cb, 1600); return; }
+    Promise.all(a.map(function (x) { return x.finished; })).then(cb, cb);
+  };
+  var whenReady = function (cb) {
+    if (gl3dReady()) { cb(); return; }
+    var done = false, fin = function () { if (!done) { done = true; cb(); } };
+    window.addEventListener('jgb:ready', fin, { once: true });
+    setTimeout(fin, 1000);                        // não segura a abertura se o 3D demorar
+  };
+  var lift = function (id) {
+    if (id !== run) return;
+    pl.classList.add('pl-out');
+    assemble();
     if (tl) tl.kill();
-    tl = G.timeline();
-    tl.set(pl, { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)' })
-      .set('.pl-inner', { opacity: 1, y: 0 })
-      .set('[data-hero]', { opacity: 0 })
-      .set(heroWords, { yPercent: 115 })
-      .fromTo('.pl-logo', { opacity: 0, y: 14, scale: .94, filter: 'blur(10px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .9, ease: EASE })
-      .fromTo('.pl-bar i', { scaleX: 0 }, { scaleX: 1, duration: .85, ease: 'power3.inOut' }, '-=.55')
-      .to('.pl-inner', { opacity: 0, y: -12, duration: .45, ease: 'power2.in' }, '+=.05')
-      .addLabel('lift', '-=.1')
-      .call(assemble, null, 'lift')
-      .to(pl, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: 'expo.inOut' }, 'lift')
-      .add(revealWords(heroWords, heroLines), 'lift+=.4')
-      .fromTo('[data-hero]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EASE, stagger: .07, clearProps: 'transform' }, 'lift+=.6')
-      .set(pl, { visibility: 'hidden' });
+    tl = G.timeline({ delay: .45 })
+      .add(revealWords(heroWords, heroLines))
+      .fromTo('[data-hero]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EASE, stagger: .07, clearProps: 'transform' }, .2);
+    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1150);
+  };
+  var intro = function () {
+    var id = ++run;
+    if (tl) tl.kill();
+    G.set('[data-hero]', { opacity: 0 }); G.set(heroWords, { yPercent: 115 });
+    pl.style.transition = 'none';
+    pl.classList.remove('pl-hidden', 'pl-out', 'pl-play');
+    void pl.offsetWidth;                          // reinicia as animações CSS
+    pl.style.transition = '';
+    pl.classList.add('pl-play');
+    whenBarDone(function () { whenReady(function () { lift(id); }); });
   };
   intro();
   all('[data-intro]').forEach(function (a) { a.addEventListener('click', intro); });
