@@ -326,6 +326,7 @@ function frame() {
   const halfH = Math.tan(D(camera.fov / 2)) * camera.position.z, halfW = halfH * camera.aspect, upp = 2 * halfH / Hh;
 
   // âncora: coluna do freio no início (k/sp ficaram da antiga seção "Por dentro do freio" e valem 0)
+  const hr = stageEl.getBoundingClientRect();
   const k = 0, sp = 0;
   const L = hr.left, T = hr.top, Wd = hr.width, Ht = hr.height;
   const cx = L + Wd / 2, cy = T + Ht * 0.46;
