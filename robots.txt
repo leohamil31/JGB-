@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leohamil31.github.io/JGB-/sitemap.xml
