@@ -38,7 +38,8 @@ h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
   background:radial-gradient(1100px 720px at 80% 4%,rgba(229,38,27,.22),transparent 62%),radial-gradient(900px 620px at -6% 96%,rgba(229,38,27,.10),transparent 62%),radial-gradient(1500px 1000px at 50% 40%,#0f0f11 0%,#09090a 70%)}
 .backdrop::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.3px);background-size:32px 32px;
   -webkit-mask-image:radial-gradient(70% 55% at 72% 18%,#000,transparent 75%);mask-image:radial-gradient(70% 55% at 72% 18%,#000,transparent 75%)}
-#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none;transition:opacity .45s ease}
+#gl.gl-rest{opacity:0}
 .labels{position:fixed;inset:0;z-index:30;pointer-events:none}
 .lbl{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 6px;border-radius:999px;background:#17181b;box-shadow:var(--sh-2);font:500 13.5px/1 Inter,sans-serif;color:var(--ink);white-space:nowrap;opacity:0;will-change:transform,opacity;transform:translate3d(-999px,-999px,0)}
 .lbl b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
@@ -397,7 +398,8 @@ html:not(.js) .preloader,.preloader.pl-hidden{display:none}
 
 /* cartões empilhados */
 .stack{display:grid;gap:24px;margin-top:60px;max-width:1000px;padding-bottom:8px}
-.stack-card{position:sticky;top:calc(var(--navh,76px) + 24px + var(--i) * 18px);transform-origin:50% 0;will-change:transform,filter;transition:box-shadow .8s var(--ease)}
+.stack-card{position:sticky;top:calc(var(--navh,76px) + 24px + var(--i) * 18px);transform-origin:50% 0;will-change:transform;transition:box-shadow .8s var(--ease)}
+.stack-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:3}
 .stack .store{padding:32px;gap:24px}
 .stack .store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"top map" "body map";gap:22px 32px;align-items:start}
 .stack .store .store-top{grid-area:top}

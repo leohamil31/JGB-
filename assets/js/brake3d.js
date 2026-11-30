@@ -300,11 +300,11 @@ addEventListener('resize', resize); addEventListener('orientationchange', () => 
 
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 let rx = 0.2, ry = 0.42, last = clock(), base = 1;
-let lastDraw = 0, lastInput = 0;
-const markInput = () => { lastInput = performance.now(); };
-addEventListener('scroll', markInput, { passive: true });
-addEventListener('pointermove', markInput, { passive: true });
-addEventListener('resize', markInput);
+let lastDraw = 0, resting = false, stageVisible = true;
+// sabe se o freio do início está na tela sem medir nada durante a rolagem
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((en) => { stageVisible = en[0].isIntersecting; }, { rootMargin: '80px 0px 0px 0px' }).observe(stageEl);
+}
 
 const smooth = (a, b, x) => { const u = Math.min(Math.max((x - a) / (b - a), 0), 1); return u * u * (3 - 2 * u); };
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -315,12 +315,15 @@ function frame() {
   requestAnimationFrame(frame);
   if (document.hidden) { last = clock(); return; }
   // economia: fora do início o freio não aparece, só as peças do fundo.
-  // celular → desenha só enquanto a pessoa rola/toca; computador → ~30 fps.
+  // celular → o 3D some suavemente e para de desenhar (rolagem lisa); computador → ~30 fps.
   const nowMs = performance.now();
-  if (stageEl.getBoundingClientRect().bottom < 0) {
-    if (lite && nowMs - lastInput > 600) { last = clock(); return; }
+  if (!stageVisible) {
+    if (lite) {
+      if (!resting) { resting = true; canvas.classList.add('gl-rest'); }
+      last = clock(); return;
+    }
     if (nowMs - lastDraw < 32) return;
-  }
+  } else if (resting) { resting = false; canvas.classList.remove('gl-rest'); }
   lastDraw = nowMs;
   const t = clock(), dt = Math.min(t - last, 0.05); last = t;
   const halfH = Math.tan(D(camera.fov / 2)) * camera.position.z, halfW = halfH * camera.aspect, upp = 2 * halfH / Hh;

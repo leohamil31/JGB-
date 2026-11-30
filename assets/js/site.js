@@ -184,13 +184,16 @@
     grid.addEventListener('mouseleave', function () { ff.style.opacity = '0'; });
   }
 
-  /* ---------- motor de rolagem ---------- */
+  /* ---------- motor de rolagem ----------
+     As posições são medidas só ao carregar/redimensionar (cache). Durante a rolagem
+     fazemos só contas com scrollY e escrevemos transform/opacity, sem forçar layout. */
   var heroCopy = document.querySelector('.hero-copy'), stageCta = document.querySelector('.stage-cta');
   var mq = document.querySelector('.mq'), rowA = document.querySelector('.mq-a'), rowB = document.querySelector('.mq-b');
   var zooms = all('[data-zoom]'), stackCards = all('[data-stack]');
   var revSec = $('avaliacoes'), arc = $('arc'), arcCards = arc ? [].slice.call(arc.children) : [];
   var spy = [['#inicio', document.querySelector('.hero')], ['#produtos', $('produtos')], ['#pedido', $('pedido')], ['#entregas', $('entregas')], ['#lojas', $('lojas')], ['#avaliacoes', $('avaliacoes')]];
   var desk = matchMedia('(min-width: 900px)'), stackMq = matchMedia('(min-width: 641px)');
+  var touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   var ARC_STEP = 17;
   var setupArc = function () {
     var on = desk.matches && !!arc;
@@ -199,68 +202,88 @@
     if (!on && arc) arc.style.transform = '';
   };
   setupArc();
-  var stackTops = [];
-  var cacheTops = function () { stackTops = stackCards.map(function (c) { return parseFloat(getComputedStyle(c).top) || 0; }); };
-  cacheTops();
 
-  var ticking = false;
+  // posição no documento ignorando transforms (offsetTop não é afetado por transform)
+  var docTop = function (el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  var geo = { vh: innerHeight, mq: null, zooms: [], spy: [], rev: null, stackTops: [] };
+  var measure = function () {
+    geo.vh = innerHeight;
+    geo.mq = mq ? { top: docTop(mq), h: mq.offsetHeight } : null;
+    geo.zooms = zooms.map(function (el) { return docTop(el); });
+    geo.spy = spy.map(function (sp) { return sp[1] ? docTop(sp[1]) : Infinity; });
+    geo.rev = revSec ? { top: docTop(revSec), h: revSec.offsetHeight } : null;
+    geo.stackTops = stackCards.map(function (c) { return parseFloat(getComputedStyle(c).top) || 0; });
+  };
+  measure();
+
+  // escreve só quando o valor muda (evita trabalho do navegador à toa)
+  var setT = function (el, v) { if (el.__t !== v) { el.__t = v; el.style.transform = v; } };
+  var setO = function (el, v) { if (el.__o !== v) { el.__o = v; el.style.opacity = v; } };
+
+  var ticking = false, lastY = -1;
   var update = function () {
     ticking = false;
-    var vh = innerHeight, y = window.scrollY;
+    var vh = geo.vh, y = window.scrollY;
     nav.classList.toggle('scrolled', y > 8);
 
-    // parallax em camadas no início
+    // parallax no início
     if (!reduce && heroCopy && y < vh * 1.3) {
-      heroCopy.style.transform = 'translate3d(0,' + (y * -0.14).toFixed(1) + 'px,0)';
-      heroCopy.style.opacity = clamp(1 - y / (vh * 0.85), 0, 1).toFixed(3);
+      setT(heroCopy, 'translate3d(0,' + (y * (touch ? -0.08 : -0.14)).toFixed(1) + 'px,0)');
+      setO(heroCopy, clamp(1 - y / (vh * 0.85), 0, 1).toFixed(3));
     }
 
     // botão "Ver as peças" some quando o freio sai do início
-    if (stageCta) { var co = clamp(1 - y / (vh * 0.3), 0, 1); stageCta.style.setProperty('--cta-o', co.toFixed(3)); stageCta.style.pointerEvents = co < 0.2 ? 'none' : ''; }
+    if (stageCta) { var co = clamp(1 - y / (vh * 0.3), 0, 1).toFixed(2); if (stageCta.__co !== co) { stageCta.__co = co; stageCta.style.setProperty('--cta-o', co); stageCta.style.pointerEvents = co < 0.2 ? 'none' : ''; } }
 
-    // texto andando de lado
-    if (mq) {
-      var r2 = mq.getBoundingClientRect();
-      var q = clamp((vh - r2.top) / (vh + r2.height), 0, 1);
-      rowA.style.transform = 'translate3d(' + (-q * 34).toFixed(2) + '%,0,0)';
-      rowB.style.transform = 'translate3d(' + (-34 + q * 34).toFixed(2) + '%,0,0)';
+    // texto andando de lado (só calcula se estiver perto da tela)
+    if (geo.mq) {
+      var top2 = geo.mq.top - y;
+      if (top2 < vh + 50 && top2 + geo.mq.h > -50) {
+        var q = clamp((vh - top2) / (vh + geo.mq.h), 0, 1);
+        setT(rowA, 'translate3d(' + (-q * 34).toFixed(2) + '%,0,0)');
+        setT(rowB, 'translate3d(' + (-34 + q * 34).toFixed(2) + '%,0,0)');
+      }
     }
 
-    // zoom 3D de cartão
-    zooms.forEach(function (el) {
-      var r3 = el.getBoundingClientRect();
-      var q3 = reduce ? 1 : clamp((vh - r3.top) / (vh * 0.78), 0, 1), e = 1 - Math.pow(1 - q3, 3);
-      el.style.transform = 'perspective(1400px) rotateX(' + ((1 - e) * 26).toFixed(2) + 'deg) scale(' + (0.86 + 0.14 * e).toFixed(4) + ')';
-      el.style.opacity = (0.3 + 0.7 * e).toFixed(3);
+    // cartão entrando: no celular só escala + opacidade (sem giro 3D, que pesa)
+    zooms.forEach(function (el, i) {
+      var top3 = geo.zooms[i] - y;
+      if (top3 > vh * 1.2 || top3 < -vh) return;
+      var q3 = reduce ? 1 : clamp((vh - top3) / (vh * (touch ? 0.6 : 0.78)), 0, 1), e = 1 - Math.pow(1 - q3, 3);
+      setT(el, touch ? 'translate3d(0,' + ((1 - e) * 40).toFixed(1) + 'px,0) scale(' + (0.94 + 0.06 * e).toFixed(4) + ')'
+                     : 'perspective(1400px) rotateX(' + ((1 - e) * 26).toFixed(2) + 'deg) scale(' + (0.86 + 0.14 * e).toFixed(4) + ')');
+      setO(el, (0.3 + 0.7 * e).toFixed(2));
     });
 
-    // cartões empilhados
+    // cartões empilhados (só em telas maiores; aqui a posição depende do sticky, então medimos)
     var doStack = stackMq.matches && !reduce;
-    stackCards.forEach(function (c, i) {
-      var next = stackCards[i + 1];
-      if (!doStack || !next) { c.style.transform = ''; c.style.filter = ''; return; }
-      var rc = c.getBoundingClientRect(), rn = next.getBoundingClientRect();
-      var q4 = clamp(1 - (rn.top - stackTops[i]) / Math.max(rc.height, 1), 0, 1);
-      c.style.transform = 'scale(' + (1 - q4 * 0.06).toFixed(4) + ')';
-      c.style.filter = q4 > 0.001 ? 'brightness(' + (1 - q4 * 0.45).toFixed(3) + ')' : '';
-    });
+    if (doStack) {
+      var rects = stackCards.map(function (c) { return c.getBoundingClientRect(); });   // leituras primeiro…
+      stackCards.forEach(function (c, i) {                                           // …depois escritas
+        var rn = rects[i + 1];
+        if (!rn) { setT(c, ''); c.style.setProperty('--dim', '0'); return; }
+        var q4 = clamp(1 - (rn.top - geo.stackTops[i]) / Math.max(rects[i].height, 1), 0, 1);
+        setT(c, 'scale(' + (1 - q4 * 0.06).toFixed(4) + ')');
+        c.style.setProperty('--dim', (q4 * 0.45).toFixed(3));
+      });
+    } else stackCards.forEach(function (c) { setT(c, ''); c.style.setProperty('--dim', '0'); });
 
-    // carrossel em arco
-    if (arc && revSec.classList.contains('arc-on')) {
-      var r5 = revSec.getBoundingClientRect();
-      var p5 = clamp((vh * 0.9 - r5.top) / Math.max(r5.height + vh * 0.25, 1), 0, 1);
+    // carrossel em arco (computador)
+    if (arc && geo.rev && revSec.classList.contains('arc-on')) {
+      var r5top = geo.rev.top - y;
+      var p5 = clamp((vh * 0.9 - r5top) / Math.max(geo.rev.h + vh * 0.25, 1), 0, 1);
       var n = arcCards.length, half = (n - 1) / 2 * ARC_STEP, phi = half - p5 * half * 2;
-      arc.style.transform = 'rotate(' + phi.toFixed(2) + 'deg)';
+      setT(arc, 'rotate(' + phi.toFixed(2) + 'deg)');
       arcCards.forEach(function (c, i) {
         var dd = Math.abs((i - (n - 1) / 2) * ARC_STEP + phi);
-        c.style.opacity = clamp(1.15 - dd / 32, 0.22, 1).toFixed(3);
+        setO(c, clamp(1.15 - dd / 32, 0.22, 1).toFixed(3));
         c.classList.toggle('focus', dd < ARC_STEP / 2);
       });
     }
 
     // menu: link da seção atual
     var cur = null;
-    spy.forEach(function (sp) { if (sp[1] && sp[1].getBoundingClientRect().top <= vh * 0.38) cur = sp[0]; });
+    spy.forEach(function (sp, i) { if (geo.spy[i] - y <= vh * 0.38) cur = sp[0]; });
     var a = cur ? links.querySelector('a[href="' + cur + '"]') : null;
     if (a !== activeA) {
       if (activeA) activeA.removeAttribute('aria-current');
@@ -270,12 +293,18 @@
   };
   var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });
+  // no celular, a barra de endereço some/aparece e muda só a altura: não precisa remedir tudo
+  var lastW = innerWidth, rT;
   addEventListener('resize', function () {
-    cacheTops(); setupArc(); if (!hoverA) movePill(activeA);
+    if (touch && innerWidth === lastW) { geo.vh = innerHeight; onScroll(); return; }
+    lastW = innerWidth;
+    clearTimeout(rT); rT = setTimeout(function () { measure(); setupArc(); if (!hoverA) movePill(activeA); onScroll(); }, 120);
     if (innerWidth > 1040 && mmenu.classList.contains('open')) setMenu(false);
-    onScroll();
   });
-  if (document.fonts) document.fonts.ready.then(function () { movePill(activeA); });
+  // a altura da página muda quando fontes, mapas e imagens carregam → remede
+  if (window.ResizeObserver) { var roT; new ResizeObserver(function () { clearTimeout(roT); roT = setTimeout(function () { measure(); onScroll(); }, 100); }).observe(document.body); }
+  if (document.fonts) document.fonts.ready.then(function () { measure(); movePill(activeA); onScroll(); });
+  addEventListener('load', function () { measure(); onScroll(); });
   update();
 
   /* fallback do 3D */
