@@ -20,7 +20,8 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (e) { root.classList.add('no-gl'); throw e; }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 1.75));
+const DPR = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 1.75);
+renderer.setPixelRatio(DPR);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -300,7 +301,8 @@ addEventListener('resize', resize); addEventListener('orientationchange', () => 
 
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 let rx = 0.2, ry = 0.42, last = clock(), base = 1;
-let lastDraw = 0, resting = false, stageVisible = true;
+let lastDraw = 0, lastScroll = 0, lowRes = false, stageVisible = true;
+addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
 // sabe se o freio do início está na tela sem medir nada durante a rolagem
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((en) => { stageVisible = en[0].isIntersecting; }, { rootMargin: '80px 0px 0px 0px' }).observe(stageEl);
@@ -319,11 +321,11 @@ function frame() {
   const nowMs = performance.now();
   if (!stageVisible) {
     if (lite) {
-      if (!resting) { resting = true; canvas.classList.add('gl-rest'); }
-      last = clock(); return;
-    }
-    if (nowMs - lastDraw < 32) return;
-  } else if (resting) { resting = false; canvas.classList.remove('gl-rest'); }
+      // celular: peças do fundo só se mexem enquanto a pessoa rola (parado = não desenha)
+      if (nowMs - lastScroll > 700) { last = clock(); return; }
+      if (!lowRes) { lowRes = true; renderer.setPixelRatio(1); renderer.setSize(W, Hh, false); }
+    } else if (nowMs - lastDraw < 32) return;
+  } else if (lowRes) { lowRes = false; renderer.setPixelRatio(DPR); renderer.setSize(W, Hh, false); }
   lastDraw = nowMs;
   const t = clock(), dt = Math.min(t - last, 0.05); last = t;
   const halfH = Math.tan(D(camera.fov / 2)) * camera.position.z, halfW = halfH * camera.aspect, upp = 2 * halfH / Hh;
