@@ -25,6 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/img/logo-jgb.svg" as="image" type="image/svg+xml">
+<link rel="preload" href="assets/img/roda/front.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/img/roda/disc.webp" as="image" type="image/webp">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -51,34 +53,10 @@
     <div class="pl-wheelbox">
       <span class="pl-road"></span>
       <div class="pl-wheel">
-        <div class="pl-wspin"><svg viewBox="-500 -500 1000 1000">
-          <defs>
-            <radialGradient id="pw-tire" r=".5"><stop offset=".62" stop-color="#1d1d20"/><stop offset=".86" stop-color="#111113"/><stop offset="1" stop-color="#050506"/></radialGradient>
-            <linearGradient id="pw-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3f6"/><stop offset=".45" stop-color="#8c929b"/><stop offset=".7" stop-color="#d9dde2"/><stop offset="1" stop-color="#5d626a"/></linearGradient>
-            <radialGradient id="pw-disc" r=".5"><stop offset=".3" stop-color="#3a3d42"/><stop offset=".7" stop-color="#8a8f97"/><stop offset=".95" stop-color="#5f646b"/><stop offset="1" stop-color="#3a3d42"/></radialGradient>
-            <path id="pw-spoke" d="M-18 -78 L-34 -305 Q-22 -318 -8 -312 L4 -80 Z M18 -78 L34 -305 Q22 -318 8 -312 L-4 -80 Z" fill="url(#pw-metal)" stroke="#2a2d31" stroke-width="2"/>
-            <polygon id="pw-nut" points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="#c9cdd2" stroke="#3a3d42" stroke-width="2"/>
-          </defs>
-          <circle r="490" fill="url(#pw-tire)"/>
-          <circle r="468" fill="none" stroke="#25252a" stroke-width="36" stroke-dasharray="18 12"/>
-          <circle r="410" fill="none" stroke="#2a2a2f" stroke-width="2"/>
-          <circle r="345" fill="#0b0b0d"/>
-          <circle r="338" fill="none" stroke="url(#pw-metal)" stroke-width="16"/>
-          <circle r="322" fill="none" stroke="#1d1f22" stroke-width="6"/>
-          <circle r="262" fill="url(#pw-disc)"/>
-          <g fill="#141518"><circle cx="0" cy="-180" r="8"/><circle cx="62" cy="-169" r="8"/><circle cx="116" cy="-138" r="8"/><circle cx="156" cy="-90" r="8"/><circle cx="177" cy="-31" r="8"/><circle cx="177" cy="31" r="8"/><circle cx="156" cy="90" r="8"/><circle cx="116" cy="138" r="8"/><circle cx="62" cy="169" r="8"/><circle cx="0" cy="180" r="8"/><circle cx="-62" cy="169" r="8"/><circle cx="-116" cy="138" r="8"/><circle cx="-156" cy="90" r="8"/><circle cx="-177" cy="31" r="8"/><circle cx="-177" cy="-31" r="8"/><circle cx="-156" cy="-90" r="8"/><circle cx="-116" cy="-138" r="8"/><circle cx="-62" cy="-169" r="8"/><circle cx="26" cy="-208" r="8"/><circle cx="95" cy="-187" r="8"/><circle cx="154" cy="-143" r="8"/><circle cx="193" cy="-82" r="8"/><circle cx="210" cy="-11" r="8"/><circle cx="201" cy="61" r="8"/><circle cx="168" cy="126" r="8"/><circle cx="114" cy="176" r="8"/><circle cx="47" cy="205" r="8"/><circle cx="-26" cy="208" r="8"/><circle cx="-95" cy="187" r="8"/><circle cx="-154" cy="143" r="8"/><circle cx="-193" cy="82" r="8"/><circle cx="-210" cy="11" r="8"/><circle cx="-201" cy="-61" r="8"/><circle cx="-168" cy="-126" r="8"/><circle cx="-114" cy="-176" r="8"/><circle cx="-47" cy="-205" r="8"/><circle cx="58" cy="-233" r="8"/><circle cx="134" cy="-199" r="8"/><circle cx="194" cy="-141" r="8"/><circle cx="231" cy="-66" r="8"/><circle cx="239" cy="17" r="8"/><circle cx="219" cy="98" r="8"/><circle cx="173" cy="167" r="8"/><circle cx="105" cy="216" r="8"/><circle cx="25" cy="239" r="8"/><circle cx="-58" cy="233" r="8"/><circle cx="-134" cy="199" r="8"/><circle cx="-194" cy="141" r="8"/><circle cx="-231" cy="66" r="8"/><circle cx="-239" cy="-17" r="8"/><circle cx="-219" cy="-98" r="8"/><circle cx="-173" cy="-167" r="8"/><circle cx="-105" cy="-216" r="8"/><circle cx="-25" cy="-239" r="8"/></g>
-          <circle r="150" fill="#2a2c30"/>
-          <g><use href="#pw-spoke" transform="rotate(0)"/><use href="#pw-spoke" transform="rotate(72)"/><use href="#pw-spoke" transform="rotate(144)"/><use href="#pw-spoke" transform="rotate(216)"/><use href="#pw-spoke" transform="rotate(288)"/></g>
-          <circle r="92" fill="url(#pw-metal)" stroke="#2a2d31" stroke-width="3"/>
-          <circle r="72" fill="#16171a"/>
-          <g><use href="#pw-nut" x="31.7" y="-43.7"/><use href="#pw-nut" x="51.4" y="16.7"/><use href="#pw-nut" x="0.0" y="54.0"/><use href="#pw-nut" x="-51.4" y="16.7"/><use href="#pw-nut" x="-31.7" y="-43.7"/></g>
-          <circle r="40" fill="#0e0e10" stroke="#e5261b" stroke-width="5"/>
-        </svg></div>
+        <img class="pl-spin" src="assets/img/roda/disc.webp" width="640" height="640" alt="" fetchpriority="high">
+        <img src="assets/img/roda/cal.webp" width="640" height="640" alt="" fetchpriority="high">
+        <img class="pl-spin" src="assets/img/roda/front.webp" width="640" height="640" alt="" fetchpriority="high">
         <span class="pl-wblur"></span>
-        <svg class="pl-caliper" viewBox="-500 -500 1000 1000">
-          <defs><linearGradient id="pw-cal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset=".55" stop-color="#d4140c"/><stop offset="1" stop-color="#8f0b06"/></linearGradient></defs>
-          <path d="M150 -238 A285 285 0 0 1 262 -112 L214 -88 A232 232 0 0 0 122 -190 Z" fill="url(#pw-cal)" stroke="#5a0703" stroke-width="4" transform="rotate(-8)"/>
-        </svg>
         <span class="pl-cglow"></span>
       </div>
     </div>
