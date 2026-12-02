@@ -311,11 +311,52 @@
   setTimeout(function () { if (!root.classList.contains('gl-ok')) root.classList.add('no-gl'); }, 7000);
   var assemble = function () { window.__jgbAssemble = true; window.dispatchEvent(new Event('jgb:assemble')); };
 
-  var G = window.gsap, ST = window.ScrollTrigger;
-  if (!G || !ST) {               // sem GSAP: tudo visível, sem abertura
-    root.classList.remove('js');
-    var pl0 = $('preloader'); if (pl0) pl0.remove();
+  /* ---------- abertura ----------
+     A animação é só CSS (classe pl-play, já no HTML): começa assim que a página aparece,
+     roda na GPU e não depende do GSAP. Aqui só decidimos quando a tela abre:
+     quando a barra termina E o 3D está pronto (no máximo +1 s). */
+  var pl = $('preloader'), plBar = pl ? pl.querySelector('.pl-bar i') : null, run = 0, heroTl;
+  var hero = { hide: null, show: null };          // preenchido pela parte do GSAP, se ela carregar
+  var BAR_MS = reduce ? 1100 : 1800;
+  var gl3dReady = function () { return window.__jgbReady || root.classList.contains('no-gl'); };
+  var whenBarDone = function (cb) {
+    getComputedStyle(plBar).transform;            // garante que o navegador já criou as animações
+    var a = plBar.getAnimations ? plBar.getAnimations().filter(function (x) { return x.playState !== 'idle'; }) : [];
+    if (!a.length) { setTimeout(cb, BAR_MS); return; }
+    Promise.all(a.map(function (x) { return x.finished; })).then(cb, function () { setTimeout(cb, BAR_MS); });
+  };
+  var whenReady = function (cb) {
+    if (gl3dReady()) { cb(); return; }
+    var done = false, fin = function () { if (!done) { done = true; cb(); } };
+    window.addEventListener('jgb:ready', fin, { once: true });
+    setTimeout(fin, 1000);                        // não segura a abertura se o 3D demorar
+  };
+  var lift = function (id) {
+    if (id !== run) return;
+    pl.classList.add('pl-out');
     assemble();
+    if (hero.show) hero.show();
+    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1050);
+  };
+  var intro = function () {
+    if (!pl) { assemble(); return; }
+    var id = ++run;
+    if (hero.hide) hero.hide();
+    if (id > 1) {                                 // repetir (clique na logo): reinicia as animações CSS
+      pl.style.transition = 'none';
+      pl.classList.remove('pl-hidden', 'pl-out', 'pl-play');
+      void pl.offsetWidth;
+      pl.style.transition = '';
+      pl.classList.add('pl-play');
+    }                                             // 1ª vez: a animação já está rodando desde o carregamento
+    whenBarDone(function () { whenReady(function () { lift(id); }); });
+  };
+  all('[data-intro]').forEach(function (a) { a.addEventListener('click', intro); });
+
+  var G = window.gsap, ST = window.ScrollTrigger;
+  if (!G || !ST) {               // sem GSAP: conteúdo visível sem revelações, mas a abertura continua
+    root.classList.remove('js');
+    intro();
     return;
   }
   G.registerPlugin(ST);
@@ -337,10 +378,9 @@
     });
   });
 
-  if (reduce) {
+  if (reduce) {                  // "reduzir movimento": conteúdo visível, abertura suave (só aparece/some)
     G.set('[data-reveal],[data-hero]', { opacity: 1 });
-    var plr = $('preloader'); if (plr) plr.remove();
-    assemble();
+    intro();
     return;
   }
 
@@ -405,46 +445,12 @@
   } });
 
   /* abertura (ao abrir e ao clicar no logo / Início) */
-  // A logo e a barra animam só em CSS (classe pl-play, já no HTML), então seguem lisas
-  // mesmo enquanto o 3D é montado. A cortina sobe quando a barra termina E o 3D está pronto.
-  var pl = $('preloader'), plBar = pl.querySelector('.pl-bar i'), tl, run = 0;
-  var gl3dReady = function () { return window.__jgbReady || root.classList.contains('no-gl'); };
-  var BAR_MS = root.classList.contains('pl-quick') ? 650 : 1800;   // fim da barra (versão curta / completa)
-  var whenBarDone = function (cb) {
-    getComputedStyle(plBar).transform;           // garante que o navegador já criou as animações
-    var a = plBar.getAnimations ? plBar.getAnimations().filter(function (x) { return x.playState !== 'idle'; }) : [];
-    if (!a.length) { setTimeout(cb, BAR_MS); return; }
-    Promise.all(a.map(function (x) { return x.finished; })).then(cb, function () { setTimeout(cb, BAR_MS); });
-  };
-  var whenReady = function (cb) {
-    if (gl3dReady()) { cb(); return; }
-    var done = false, fin = function () { if (!done) { done = true; cb(); } };
-    window.addEventListener('jgb:ready', fin, { once: true });
-    setTimeout(fin, 1000);                        // não segura a abertura se o 3D demorar
-  };
-  var lift = function (id) {
-    if (id !== run) return;
-    pl.classList.add('pl-out');
-    assemble();
-    if (tl) tl.kill();
-    tl = G.timeline({ delay: .35 })
+  hero.hide = function () { G.set('[data-hero]', { opacity: 0 }); G.set(heroWords, { yPercent: 115 }); };
+  hero.show = function () {
+    if (heroTl) heroTl.kill();
+    heroTl = G.timeline({ delay: .35 })
       .add(revealWords(heroWords, heroLines))
       .fromTo('[data-hero]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EASE, stagger: .07, clearProps: 'transform' }, .2);
-    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1050);
-  };
-  var intro = function () {
-    var id = ++run;
-    if (tl) tl.kill();
-    G.set('[data-hero]', { opacity: 0 }); G.set(heroWords, { yPercent: 115 });
-    if (id > 1) {                                 // repetir (clique na logo): reinicia as animações CSS
-      pl.style.transition = 'none';
-      pl.classList.remove('pl-hidden', 'pl-out', 'pl-play');
-      void pl.offsetWidth;
-      pl.style.transition = '';
-      pl.classList.add('pl-play');
-    }                                             // 1ª vez: a animação já está rodando desde o carregamento, não mexe
-    whenBarDone(function () { whenReady(function () { lift(id); }); });
   };
   intro();
-  all('[data-intro]').forEach(function (a) { a.addEventListener('click', intro); });
 })();
