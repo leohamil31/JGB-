@@ -409,7 +409,7 @@
   // mesmo enquanto o 3D é montado. A cortina sobe quando a barra termina E o 3D está pronto.
   var pl = $('preloader'), plBar = pl.querySelector('.pl-bar i'), tl, run = 0;
   var gl3dReady = function () { return window.__jgbReady || root.classList.contains('no-gl'); };
-  var BAR_MS = 1700;                              // duração total da barra (atraso .35s + 1.3s)
+  var BAR_MS = root.classList.contains('pl-quick') ? 650 : 1800;   // fim da barra (versão curta / completa)
   var whenBarDone = function (cb) {
     getComputedStyle(plBar).transform;           // garante que o navegador já criou as animações
     var a = plBar.getAnimations ? plBar.getAnimations().filter(function (x) { return x.playState !== 'idle'; }) : [];
@@ -427,10 +427,10 @@
     pl.classList.add('pl-out');
     assemble();
     if (tl) tl.kill();
-    tl = G.timeline({ delay: .45 })
+    tl = G.timeline({ delay: .35 })
       .add(revealWords(heroWords, heroLines))
       .fromTo('[data-hero]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: EASE, stagger: .07, clearProps: 'transform' }, .2);
-    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1150);
+    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1050);
   };
   var intro = function () {
     var id = ++run;
