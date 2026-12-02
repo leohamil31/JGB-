@@ -317,7 +317,7 @@
      quando a barra termina E o 3D está pronto (no máximo +1 s). */
   var pl = $('preloader'), plBar = pl ? pl.querySelector('.pl-bar i') : null, run = 0, heroTl;
   var hero = { hide: null, show: null };          // preenchido pela parte do GSAP, se ela carregar
-  var BAR_MS = reduce ? 1500 : 3100;
+  var BAR_MS = reduce ? 1500 : 3300;
   var gl3dReady = function () { return window.__jgbReady || root.classList.contains('no-gl'); };
   var whenBarDone = function (cb) {
     getComputedStyle(plBar).transform;            // garante que o navegador já criou as animações
@@ -336,7 +336,7 @@
     pl.classList.add('pl-out');
     assemble();
     if (hero.show) hero.show();
-    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1200);
+    setTimeout(function () { if (id === run) pl.classList.add('pl-hidden'); }, 1450);
   };
   var intro = function () {
     if (!pl) { assemble(); return; }
