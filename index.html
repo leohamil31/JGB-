@@ -21,11 +21,12 @@
 <meta property="og:image:alt" content="JGB Auto Peças: peças, baterias, acessórios e estética automotiva em São Marcos e Tijucas do Sul">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutoPartsStore", "@id": "https://leohamil31.github.io/JGB-/#sao-marcos", "name": "JGB Auto Peças – São Marcos", "telephone": "+55-41-3384-6804", "address": {"@type": "PostalAddress", "streetAddress": "Rodovia BR 376, 18836 – São Marcos", "addressLocality": "São José dos Pinhais", "addressRegion": "PR", "postalCode": "83090-360", "addressCountry": "BR"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+55-41-99999-9440", "contactType": "customer service", "availableLanguage": "pt-BR"}, "priceRange": "$$", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "16:00"}], "image": "https://leohamil31.github.io/JGB-/assets/img/og-jgb.jpg", "logo": "https://leohamil31.github.io/JGB-/assets/img/icon-512.png", "url": "https://leohamil31.github.io/JGB-/", "sameAs": ["https://www.instagram.com/jgbautopecas/", "https://linktr.ee/jgbautopecas"], "areaServed": ["São José dos Pinhais", "Tijucas do Sul"]}, {"@type": "AutoPartsStore", "@id": "https://leohamil31.github.io/JGB-/#tijucas-do-sul", "name": "JGB Auto Peças – Tijucas do Sul", "telephone": "+55-41-99999-9440", "address": {"@type": "PostalAddress", "streetAddress": "Rua XV de Novembro, 64/1 – Centro", "addressLocality": "Tijucas do Sul", "addressRegion": "PR", "addressCountry": "BR"}, "parentOrganization": {"@id": "https://leohamil31.github.io/JGB-/#sao-marcos"}, "priceRange": "$$", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "16:00"}], "image": "https://leohamil31.github.io/JGB-/assets/img/og-jgb.jpg", "logo": "https://leohamil31.github.io/JGB-/assets/img/icon-512.png", "url": "https://leohamil31.github.io/JGB-/", "sameAs": ["https://www.instagram.com/jgbautopecas/", "https://linktr.ee/jgbautopecas"], "areaServed": ["São José dos Pinhais", "Tijucas do Sul"]}]}</script>
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('jgb-intro'))d.classList.add('pl-quick');sessionStorage.setItem('jgb-intro','1')}catch(e){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/img/logo-jgb.svg" as="image" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -43,8 +44,12 @@
 </svg>
 
 <div class="preloader pl-play" id="preloader" aria-hidden="true">
+  <div class="pl-panel pl-top"></div><div class="pl-panel pl-bot"></div>
+  <div class="pl-glow"></div>
+  <div class="pl-stripes"><i class="g"></i><i class="w"></i><i class="r"></i></div>
   <div class="pl-inner">
-    <div class="pl-mark"><img class="pl-logo" src="assets/img/logo-jgb.svg" width="604" height="163" alt=""><span class="pl-shine"></span></div>
+    <div class="pl-mark"><img class="pl-logo" src="assets/img/logo-jgb.svg" width="604" height="163" alt="" fetchpriority="high"><span class="pl-shine"></span></div>
+    <p class="pl-sub">São Marcos · Tijucas do Sul</p>
     <div class="pl-bar"><i></i></div>
   </div>
 </div>
